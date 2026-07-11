@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Keepsake</title>
+
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #000000, #1a1a1a);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Floating birthday icons */
+  .float {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(-110vh);
+      opacity: 0;
+    }
+  }
+
+  .container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .card {
+    background: #111111;
+    max-width: 420px;
+    width: 100%;
+    padding: 25px;
+    border-radius: 28px;
+    box-shadow: 0 15px 35px rgba(255, 215, 0, 0.25);
+    text-align: center;
+    display: none;
+    color: #ffffff;
+    box-sizing: border-box;
+  }
+
+  h1 {
+    color: gold;
+    font-size: 24px;
+    margin-bottom: 5px;
+  }
+
+  p {
+    color: #cccccc;
+    font-size: 15px;
+  }
+
+  img {
+    max-width: 100%;
+    border-radius: 20px;
+    margin: 15px 0;
+    display: block;
+  }
+
+  audio {
+    width: 100%;
+    margin-top: 15px;
+  }
+
+  .brand {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #aaaaaa;
+  }
+
+  .brand span {
+    color: gold;
+    font-weight: bold;
+  }
+
+  /* Password screen */
+  .password-box {
+    background: #111111;
+    padding: 30px;
+    border-radius: 28px;
+    box-shadow: 0 15px 35px rgba(255, 215, 0, 0.25);
+    text-align: center;
+    max-width: 350px;
+    width: 100%;
+    color: #ffffff;
+    box-sizing: border-box;
+  }
+
+  input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 12px;
+    border: 1px solid #333333;
+    margin-top: 15px;
+    background: #000000;
+    color: #ffffff;
+    box-sizing: border-box;
+    outline: none;
+  }
+
+  input:focus {
+    border-color: gold;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 14px;
+    background: gold;
+    color: #000000;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  button:hover {
+    background: #d4af37;
+  }
+
+  .error {
+    color: #ff5252;
+    font-size: 14px;
+    margin-top: 10px;
+    min-height: 20px;
+  }
+</style>
+</head>
+
+<body>
+
+<script>
+  const icons = ["🎉", "✨", "🎂", "🥂"];
+
+  function createFloat() {
+    const el = document.createElement("div");
+
+    el.className = "float";
+    el.textContent = icons[Math.floor(Math.random() * icons.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (14 + Math.random() * 26) + "px";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => {
+      el.remove();
+    }, 7000);
+  }
+
+  setInterval(createFloat, 600);
+</script>
+
+<div class="container">
+
+  <!-- PASSWORD SCREEN -->
+  <div class="password-box" id="passwordBox">
+    <h1>🎉 Birthday Surprise</h1>
+
+    <p>Enter the password to unlock your special message</p>
+
+    <input
+      type="password"
+      id="passwordInput"
+      placeholder="Enter password"
+      autocomplete="off"
+    >
+
+    <br>
+
+    <button type="button" onclick="checkPassword()">
+      Unlock
+    </button>
+
+    <div class="error" id="error"></div>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card" id="mainCard">
+    <h1>Happy Birthday 🖤</h1>
+
+    <p>A special voice message made just for you</p>
+
+    <img src="photo.jpg" alt="Birthday Photo">
+
+    <audio id="birthdayAudio" controls preload="auto">
+      <source src="audio.mp3" type="audio/mpeg">
+      Your browser does not support the audio player.
+    </audio>
+
+    <div class="brand">
+      Created by <span>Limitless Graphics by Thea</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const correctPassword = "Bestie";
+
+  function checkPassword() {
+    const input = document
+      .getElementById("passwordInput")
+      .value
+      .trim();
+
+    const passwordBox = document.getElementById("passwordBox");
+    const mainCard = document.getElementById("mainCard");
+    const error = document.getElementById("error");
+    const audio = document.getElementById("birthdayAudio");
+
+    if (input === correctPassword) {
+      passwordBox.style.display = "none";
+      mainCard.style.display = "block";
+      error.textContent = "";
+
+      audio.currentTime = 0;
+
+      audio.play().catch(function(error) {
+        console.log("Automatic audio playback was blocked:", error);
+      });
+    } else {
+      error.textContent = "Wrong password — try again 🖤";
+    }
+  }
+
+  document
+    .getElementById("passwordInput")
+    .addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        checkPassword();
+      }
+    });
+</script>
+
+</body>
+</html>
